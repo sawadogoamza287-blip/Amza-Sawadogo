@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amza-Tech | Smartphones Premium au Burkina</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-principal: #000000;
+            --bg-card: #111111;
+            --accent: #25D366;
+            --text-color: #ffffff;
+            --price-color: #ffd700;
+        }
+        body { background-color: var(--bg-principal); color: var(--text-color); font-family: sans-serif; }
+        .card { background-color: var(--bg-card); border: 1px solid #222; transition: 0.3s; }
+        .price { color: var(--price-color); font-weight: bold; }
+        /* Style pour cacher les éléments qui ne correspondent pas à la recherche */
+        .hidden-search { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <nav class="sticky top-0 z-50 bg-black/80 backdrop-blur-md border-b border-gray-800 p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-black tracking-widest uppercase">AMZA<span class="text-gray-500">TECH</span></h1>
+            <a href="tel:+22653588259" class="bg-white text-black px-4 py-2 rounded-full font-bold text-xs">APPELER</a>
+        </div>
+    </nav>
+
+    <section class="relative h-[50vh] flex items-center justify-center text-center p-6 bg-cover bg-center" style="background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('votre_affiche.jpg');">
+        <div>
+            <h2 class="text-4xl font-extrabold mb-4 uppercase">L'Excellence Apple</h2>
+            <p class="text-gray-300 mb-6">+226 53 58 82 59 / +226 57 54 28 85</p>
+        </div>
+    </section>
+
+    <section class="container mx-auto px-6 py-10">
+        <div class="relative max-w-xl mx-auto">
+            <input type="text" id="searchInput" onkeyup="searchFunction()" placeholder="Rechercher un iPhone (ex: 14 Pro, Scellé, USA...)" 
+            class="w-full p-4 pl-12 rounded-full bg-zinc-900 border border-gray-700 text-white focus:outline-none focus:border-green-500">
+            <i class="fas fa-search absolute left-5 top-5 text-gray-500"></i>
+        </div>
+    </section>
+
+    <div id="productsContainer">
+        <section class="container mx-auto px-6 mb-20">
+            <h3 class="text-2xl font-bold mb-6 border-l-4 border-green-500 pl-4">LISTE DES SMARTPHONES</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="productList">
+                <div class="card p-4 rounded-xl flex justify-between items-center search-item">
+                    <div>
+                        <h4 class="font-bold">iPhone 16 Pro Max 256GB (Scellé)</h4>
+                        <span class="price">700 000 F</span>
+                    </div>
+                    <a href="https://wa.me/22657542885" class="text-green-500 text-xl"><i class="fab fa-whatsapp"></i></a>
+                </div>
+
+                <div class="card p-4 rounded-xl flex justify-between items-center search-item">
+                    <div>
+                        <h4 class="font-bold">iPhone 15 Pro Max 256GB (USA)</h4>
+                        <span class="price">485 000 F</span>
+                    </div>
+                    <a href="https://wa.me/22657542885" class="text-green-500 text-xl"><i class="fab fa-whatsapp"></i></a>
+                </div>
+
+                <div class="card p-4 rounded-xl flex justify-between items-center search-item">
+                    <div>
+                        <h4 class="font-bold">iPhone 13 Pro Max 256GB (USA)</h4>
+                        <span class="price">305 000 F</span>
+                    </div>
+                    <a href="https://wa.me/22657542885" class="text-green-500 text-xl"><i class="fab fa-whatsapp"></i></a>
+                </div>
+
+                <div class="card p-4 rounded-xl flex justify-between items-center search-item">
+                    <div>
+                        <h4 class="font-bold">iPhone XR Design 16 Pro (Scellé)</h4>
+                        <span class="price">135 000 F</span>
+                    </div>
+                    <a href="https://wa.me/22657542885" class="text-green-500 text-xl"><i class="fab fa-whatsapp"></i></a>
+                </div>
+                
+                </div>
+        </section>
+    </div>
+
+    <footer class="bg-zinc-900 py-10 text-center">
+        <p class="font-bold">AMZA-TECH BURKINA</p>
+        <p class="text-sm text-gray-500 mt-2">Contacts: +226 53 58 82 59 / +226 57 54 28 85</p>
+    </footer>
+
+    <script>
+        function searchFunction() {
+            let input = document.getElementById('searchInput');
+            let filter = input.value.toLowerCase();
+            let items = document.getElementsByClassName('search-item');
+
+            for (let i = 0; i < items.length; i++) {
+                let text = items[i].innerText.toLowerCase();
+                if (text.includes(filter)) {
+                    items[i].classList.remove('hidden-search');
+                } else {
+                    items[i].classList.add('hidden-search');
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>
